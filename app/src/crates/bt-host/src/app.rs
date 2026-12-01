@@ -1458,8 +1458,8 @@ impl HostApp {
                     return;
                 }
                 // Legacy pairing: the default PIN
-                tracing::info!("PIN code requested by {} (legacy pairing), answering 0000", addr_str(&addr));
-                stack.pin_code_response(&addr, "0000");
+                tracing::info!("PIN code requested by {} (legacy pairing), answering 0123", addr_str(&addr));
+                stack.pin_code_response(&addr, "0123");
             }
             HCI_EVENT_USER_PASSKEY_NOTIFICATION => {
                 // The device types the number (only the device being added

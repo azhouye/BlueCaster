@@ -1,0 +1,28 @@
+# Builds the PIN-0123 patched BlueCaster (unsigned) and uploads the .exe files.
+name: build-patched
+on:
+  push:
+    branches: [pin-0123]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - name: Build (build.ps1 -> target/release)
+        shell: pwsh
+        run: ./build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bluecaster-3.0.4-pin0123
+          path: |
+            target/release/bluecaster.exe
+            target/release/bluecaster-core.exe
+            target/release/bluecaster-driver.exe
